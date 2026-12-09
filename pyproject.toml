@@ -19,6 +19,8 @@ dependencies = [
   "tts-utilities>=0.2.0,<1.0.0",
   "numpy",
   "pandas",
+  "tts-dtat>=0.3.1,<1.0.0",
+  "tts-html-utils>=0.7.0,<1.0.0",
 ]
 dynamic = ["version"]
 
