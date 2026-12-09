@@ -16,7 +16,9 @@ dependencies = [
   "scipy",
   "tts-data-utils>=0.2.0,<1.0.0",
   "tts-papertrail>=0.1.1,<1.0.0",
-  "tts-utilities>=0.2.0,<1.0.0"
+  "tts-utilities>=0.2.0,<1.0.0",
+  "numpy",
+  "pandas",
 ]
 dynamic = ["version"]
 
