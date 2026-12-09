@@ -15,10 +15,14 @@ dependencies = [
   "pytest",
   "scipy",
   "tts-data-utils>=0.2.0,<1.0.0",
+  "tts-dtat>=0.3.1,<1.0.0",
   "tts-papertrail>=0.1.1,<1.0.0",
   "tts-utilities>=0.2.0,<1.0.0"
 ]
 dynamic = ["version"]
+
+[project.optional-dependencies]
+docs = ["mkdocstrings[python]>=1.0,<2"]
 
 [project.urls]
 Homepage = "https://github.com/NASA-JPL-Teamtools-Studio/tts_dante"
@@ -30,7 +34,11 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-"html_utils" = ["resources/html_templates/*.html"]
+"tts_dante" = [
+    "derivers/*.html",
+    "interpolators/*.html",
+    "test/test_files/*/*",
+]
 
 [tool.setuptools_scm]
 version_scheme = "guess-next-dev"
