@@ -1,7 +1,7 @@
 {
-  "muszynsk-declare-tts-dtat": {
+  "main": {
     "published": "2026-12-09",
-    "ref": "muszynsk/declare-tts-dtat",
+    "ref": "main",
     "type": "branch"
   },
   "muszynsk-move-interpolators-to-data-utils": {
