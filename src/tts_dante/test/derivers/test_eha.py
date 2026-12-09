@@ -3,6 +3,7 @@ import pdb
 from pathlib import Path
 
 #Installed Dependency Imports
+import pandas as pd
 import pytest
 
 #Teatool Studio Imports
@@ -17,6 +18,11 @@ from tts_dante.derivers.eha import LadChanvalDeriver
 
 logger = create_logger(f'dante.test.test_eha_derivations')
 TEST_FILE_DIR = Path(__file__).parent.parent.joinpath('test_files/eha')
+
+
+class RoundTripExpectedLadContainer(ExpectedLadContainer):
+    def read_csv(self, csv_path):
+        return pd.read_csv(csv_path, float_precision='round_trip').to_dict('records')
 
 
 class DanteTester(Dante):
@@ -50,8 +56,8 @@ class TestEhaDerivers:
         #which removes and adds some columns before writing to CSV. So when we try to read it back in, it thinks
         #we have invalid data. But this is a small enough use case where we can just disable validation, and it should
         #be OK
-        actual_lad_chanvals_output = ExpectedLadContainer(csv_path=TEST_FILE_DIR.joinpath('actual_lad_chanvals_output.csv'), cast_fields=True, validate=False)
-        expected_lad_chanvals_output = ExpectedLadContainer(csv_path=TEST_FILE_DIR.joinpath('expected_lad_chanvals_output.csv'), cast_fields=True, validate=False)
+        actual_lad_chanvals_output = RoundTripExpectedLadContainer(csv_path=TEST_FILE_DIR.joinpath('actual_lad_chanvals_output.csv'), cast_fields=True, validate=False)
+        expected_lad_chanvals_output = RoundTripExpectedLadContainer(csv_path=TEST_FILE_DIR.joinpath('expected_lad_chanvals_output.csv'), cast_fields=True, validate=False)
 
         assert len(actual_lad_chanvals_output.diff(expected_lad_chanvals_output, ignore='history').eq('Same', False)) == 0, 'Diff does not match. Note that this is expected (for now) in python 3.6.8'
         assert len(actual_lad_chanvals_output.diff(expected_lad_chanvals_output)) == 914
